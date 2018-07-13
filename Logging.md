@@ -1,5 +1,3 @@
-# Logging
-
 ## Log Control
 
 Webcc's logging module was designed for best performance.
@@ -51,6 +49,10 @@ If you manage projects with Visual Studio directly, you can define these two mac
 
 TODO: Screenshot
 
+### Set Log Level Properly
+
+During development, set log level to 0 (_Verbose_) to log as many as possible so that you can find more issues. But before release, please switch log level to at least 2 (_Warning_) for better performance. Verbose logs consume a lot of memory, IO and CPU. Never enable _Verbose_ in a release!
+
 ## Log Format
 
 For simplicity, the format of the logs is not configurable and consists of the following fields:
@@ -60,6 +62,8 @@ Timestamp, Level, Thread ID, File Name, Line Number, Message
 Each field is well aligned and formatted to achieve a beautiful display. See the examples below.
 
 ### Example: Server Side
+
+The following logs are from example [rest_book_server](https://github.com/sprinfall/webcc/tree/master/example/rest_book_server).
 
 ```csv
 2018-07-13 10:26:13.527, INFO,  main,           http_server.cc,   45, Server is going to run...
@@ -106,7 +110,11 @@ Each field is well aligned and formatted to achieve a beautiful display. See the
 ...
 ```
 
+As you can see, the HTTP request and response are logged with level `VERB`, and they are indented by 4 spaces and a `"> "` prefix. This makes the logs very much easy to read.
+
 ### Example: Client Side
+
+The following logs are from example [rest_book_client](https://github.com/sprinfall/webcc/tree/master/example/rest_book_client).
 
 ```csv
 2018-07-13 10:26:19.246, VERB,  main,           http_client.cc,  135, HTTP request:
@@ -154,4 +162,29 @@ Each field is well aligned and formatted to achieve a beautiful display. See the
     >   "title" : "1984"
     > }
 ...
+```
+
+## Initialize Logging
+
+In your program, call `WEBCC_LOG_INIT()` to initialize the logs. E.g., the following example initializes logging to write to both console and file, the file path is current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
+
+```cpp
+#include "webcc/logger.h"
+
+WEBCC_LOG_INIT("", webcc::LOG_CONSOLE_FILE_OVERWRITE);
+```
+
+`LOG_CONSOLE_FILE_OVERWRITE` is a combination of several mode flags:
+```cpp
+const int LOG_CONSOLE_FILE_OVERWRITE = LOG_CONSOLE | LOG_FILE | LOG_OVERWRITE;
+```
+
+And the flags are defined as `enum` values:
+```cpp
+enum LogMode {
+  LOG_FILE        = 1,  // Log to file.
+  LOG_CONSOLE     = 2,  // Log to console.
+  LOG_FLUSH       = 4,  // Flush on each log.
+  LOG_OVERWRITE   = 8,  // Overwrite any existing log file.
+};
 ```
