@@ -2,13 +2,24 @@
 
 Webcc's logging module was designed for best performance.
 
-Two macros are used to control the logging: `WEBCC_ENABLE_LOG` and `WEBCC_LOG_LEVEL`. Given `WEBCC_ENABLE_LOG` defined or not, you can enable or disable the logging globally at compile-time. By setting `WEBCC_LOG_LEVEL` to `0` to `4`, you can control above which level the logs will be logged (`0` means _Verbose_ or _Debug_, `4` means _Fatal_). Please note that the level control is also at compile-time. When you define `WEBCC_LOG_LEVEL` to `2` (_Warning_), the logs of _Verbose_ and _Infomation_ levels will be totally eliminated at preprocessing stage.
+Given macro `WEBCC_ENABLE_LOG` defined or not, you can enable or disable the logging globally at compile-time. And by setting `WEBCC_LOG_LEVEL` to `0` to `4`, you can control above which level the logs will be logged.
 
-So, how to define `WEBCC_ENABLE_LOG` and `WEBCC_LOG_LEVEL`?
+There are five log levels defined in webcc:
+
+```cpp
+// Log levels.
+#define WEBCC_VERB 0  // Similar to DEBUG in other projects.
+#define WEBCC_INFO 1
+#define WEBCC_WARN 2
+#define WEBCC_ERRO 3
+#define WEBCC_FATA 4
+```
+
+One important different from other logging libraries is that the level control is also at compile-time. For example, when you define `WEBCC_LOG_LEVEL` to `2` (`WARN`), the logs of `VERB` and `INFO` levels will be totally eliminated during preprocessing of the compiler.
 
 ### Configure With CMake
 
-If you are using _CMake_, you can define them in your _CMakeLists.txt_:
+If you are using _CMake_, you can define the macros in your _CMakeLists.txt_:
 
 ```cmake
 add_definitions(-DWEBCC_ENABLE_LOG)
@@ -45,25 +56,25 @@ endif()
 
 ### Configure With Visual Studio
 
-If you manage projects with Visual Studio directly, you can define these two macros in Visual Studio's project properties dialog.
+If you manage projects with Visual Studio directly, you can define these two macros in Visual Studio's project properties dialog:
 
-TODO: Screenshot
+![VS Logging Preproc](https://github.com/sprinfall/webcc/blob/master/doc/wiki_images/vs_logging_preproc.png)
 
 ### Set Log Level Properly
 
-During development, set log level to 0 (_Verbose_) to log as many as possible so that you can find more issues. But before release, please switch log level to at least 2 (_Warning_) for better performance. Verbose logs consume a lot of memory, IO and CPU. Never enable _Verbose_ in a release!
+During development, set log level to `VERB` to log as many as possible so that you can find more issues. But before release, please switch log level to at least `WARN` for better performance. Verbose logs consume a lot of memory, IO and CPU. Never enable `VERB` in a release!
 
 ## Log Format
 
-For simplicity, the format of the logs is not configurable and consists of the following fields:
+For simplicity, the format of the logs is not configurable. It consists of the following fields:
 ```plain
 Timestamp, Level, Thread ID, File Name, Line Number, Message
 ```
-Each field is well aligned and formatted to achieve a beautiful display. See the examples below.
+Each field is well aligned and formatted to achieve a beautiful display. See the following examples.
 
 ### Example: Server Side
 
-The following logs are from example [rest_book_server](https://github.com/sprinfall/webcc/tree/master/example/rest_book_server).
+The following logs are from [rest_book_server](https://github.com/sprinfall/webcc/tree/master/example/rest_book_server) example.
 
 ```csv
 2018-07-13 10:26:13.527, INFO,  main,           http_server.cc,   45, Server is going to run...
@@ -110,11 +121,11 @@ The following logs are from example [rest_book_server](https://github.com/sprinf
 ...
 ```
 
-As you can see, the HTTP request and response are logged with level `VERB`, and they are indented by 4 spaces and a `"> "` prefix. This makes the logs very much easy to read.
+As you can see, the HTTP requests and responses are logged at level `VERB`, and they are indented by 4 spaces and a `"> "` prefix to improve the readability. The thread ID will be replaced by "main" if it's logged from main thread.
 
 ### Example: Client Side
 
-The following logs are from example [rest_book_client](https://github.com/sprinfall/webcc/tree/master/example/rest_book_client).
+The following logs are from [rest_book_client](https://github.com/sprinfall/webcc/tree/master/example/rest_book_client) example.
 
 ```csv
 2018-07-13 10:26:19.246, VERB,  main,           http_client.cc,  135, HTTP request:
@@ -166,7 +177,7 @@ The following logs are from example [rest_book_client](https://github.com/sprinf
 
 ## Initialize Logging
 
-In your program, call `WEBCC_LOG_INIT()` to initialize the logs. E.g., the following example initializes logging to write to both console and file, the file path is current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
+In your program, call macro `WEBCC_LOG_INIT()` to initialize the logging. E.g., the following example initializes logging to write to both console and file, the file path is the current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
 
 ```cpp
 #include "webcc/logger.h"
@@ -174,7 +185,7 @@ In your program, call `WEBCC_LOG_INIT()` to initialize the logs. E.g., the follo
 WEBCC_LOG_INIT("", webcc::LOG_CONSOLE_FILE_OVERWRITE);
 ```
 
-`LOG_CONSOLE_FILE_OVERWRITE` is a combination of several mode flags:
+Constant `LOG_CONSOLE_FILE_OVERWRITE` is actually a combination of several mode flags:
 ```cpp
 const int LOG_CONSOLE_FILE_OVERWRITE = LOG_CONSOLE | LOG_FILE | LOG_OVERWRITE;
 ```
