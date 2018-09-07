@@ -15,7 +15,7 @@ There are five log levels defined in webcc:
 #define WEBCC_FATA 4
 ```
 
-One important different from other logging libraries is that the level control is also at compile-time. For example, when you define `WEBCC_LOG_LEVEL` to `2` (`WARN`), the logs of `VERB` and `INFO` levels will be totally eliminated during preprocessing of the compiler.
+One important difference from other logging libraries is that the level control is at compile-time. For example, when you define `WEBCC_LOG_LEVEL` to `2` (`WARN`), the logs of `VERB` and `INFO` levels will be totally eliminated during preprocessing of the compiler.
 
 ### Configure With CMake
 
@@ -177,7 +177,7 @@ The following logs are from [rest_book_client](https://github.com/sprinfall/webc
 
 ## Initialize Logging
 
-In your program, call macro `WEBCC_LOG_INIT()` to initialize the logging. E.g., the following example initializes logging to write to both console and file, the file path is the current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
+In your program, call macro `WEBCC_LOG_INIT()` to initialize the logging. E.g., the following example initializes logging to write to both console and file. The file path is the current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
 
 ```cpp
 #include "webcc/logger.h"
