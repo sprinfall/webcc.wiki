@@ -1,8 +1,8 @@
 ## Log Control
 
-Webcc's logging module was designed for best performance.
+Webcc's logging module was designed for "best performance".
 
-Given macro `WEBCC_ENABLE_LOG` defined or not, you can enable or disable the logging globally at compile-time. And by setting `WEBCC_LOG_LEVEL` to `0` to `4`, you can control above which level the logs will be logged.
+By defining macro `WEBCC_ENABLE_LOG` as `1` or `0`, you can enable or disable the logging globally at compile-time. And by setting `WEBCC_LOG_LEVEL` to `0` to `4`, you can control above which level the logs will be logged.
 
 There are five log levels defined in webcc:
 
@@ -19,46 +19,26 @@ One important difference from other logging libraries is that the level control 
 
 ### Configure With CMake
 
-If you are using _CMake_, you can define the macros in your _CMakeLists.txt_:
+If you are using _CMake_, you can define the macros in your _CMakeLists.txt_. Take webcc's own CMake files as example, they are defined in the _CMakeLists.txt_ of the project root directory. And in order to configure dynamically, they are determined by corresponding CMake variables:
 
 ```cmake
-add_definitions(-DWEBCC_ENABLE_LOG)
-add_definitions(-DWEBCC_LOG_LEVEL=2)
+set(WEBCC_ENABLE_LOG 1 CACHE STRING "Enable logging? (0:OFF, 1:ON)")
+set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN, 3:ERRO or 4:FATA)")
 ```
 
-Take webcc's own CMake files as example, they are defined in the _CMakeLists.txt_ of the project root directory. And in order to configure dynamically, they are determined by corresponding CMake options/variables:
+These two CMake variables determine the related macros defined in `config.h`. The file `config.h` will be generated automatically during CMake configure step from `webcc/config.in`.
 
 ```cmake
-option(WEBCC_ENABLE_LOG "Enable logging?" ON)
-set(WEBCC_LOG_LEVEL "VERB" CACHE STRING "Log level (VERB, INFO, WARN, ERRO or FATA)")
-```
-
-The CMake options/variables have the same names as the macros even though they don't have to. The macros are then determined by:
-
-```cmake
-if(WEBCC_ENABLE_LOG)
-    add_definitions(-DWEBCC_ENABLE_LOG)
-
-    # Add definition of WEBCC_LOG_LEVEL according variable WEBCC_LOG_LEVEL.
-    if(WEBCC_LOG_LEVEL MATCHES "^VERB$")
-    	add_definitions(-DWEBCC_LOG_LEVEL=0)
-    elseif(WEBCC_LOG_LEVEL MATCHES "^INFO$")
-    	add_definitions(-DWEBCC_LOG_LEVEL=1)
-    elseif(WEBCC_LOG_LEVEL MATCHES "^WARN$")
-    	add_definitions(-DWEBCC_LOG_LEVEL=2)
-    elseif(WEBCC_LOG_LEVEL MATCHES "^ERRO$")
-    	add_definitions(-DWEBCC_LOG_LEVEL=3)
-    elseif(WEBCC_LOG_LEVEL MATCHES "^FATA$")
-    	add_definitions(-DWEBCC_LOG_LEVEL=4)
-    endif()
-endif()
+# webcc/CMakeLists.txt
+configure_file(
+    "${CMAKE_CURRENT_SOURCE_DIR}/config.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/config.h"
+    )
 ```
 
 ### Configure With Visual Studio
 
-If you manage projects with Visual Studio directly, you can define these two macros in Visual Studio's project properties dialog:
-
-![VS Logging Preproc](https://github.com/sprinfall/webcc/blob/master/doc/wiki_images/vs_logging_preproc.png)
+If you manage projects with Visual Studio directly, you just create `config.h` by copying `config.h.example` then change the values accordingly.
 
 ### Set Log Level Properly
 
