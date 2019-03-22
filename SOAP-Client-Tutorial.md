@@ -108,4 +108,4 @@ int main() {
 }
 ```
 
-See the [full example](https://github.com/sprinfall/webcc/tree/master/example/soap_calc_client_parasoft) for more details.
+See the [full example](https://github.com/sprinfall/webcc/tree/master/examples/soap_calc_client_parasoft.cpp) for more details.
