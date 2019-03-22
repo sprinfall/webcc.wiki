@@ -151,4 +151,4 @@ Content-Length: 262
 </soap:Envelope>
 ```
 
-See the [full example](https://github.com/sprinfall/webcc/tree/master/example/soap_calc_server) for more details.
+See the [full example](https://github.com/sprinfall/webcc/tree/master/examples/soap_calc_server.cc) for more details.
