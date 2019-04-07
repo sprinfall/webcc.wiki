@@ -155,6 +155,12 @@ The following logs are from [rest_book_client](https://github.com/sprinfall/webc
 ...
 ```
 
+### Colorful Console Output
+
+If the terminal supports colors, some levels of the logs will be highlighted.
+
+![Logger colors](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/logger_colors.png)
+
 ## Initialize Logging
 
 In your program, call macro `WEBCC_LOG_INIT()` to initialize the logging. E.g., the following example initializes logging to write to both console and file. The file path is the current directory (indicated by passing empty string to the first parameter), and the file will be overwritten instead of appended.
