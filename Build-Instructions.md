@@ -1,10 +1,10 @@
 ## Dependencies
 
-* [Boost](https://www.boost.org/) (_asio, system, filesystem, etc._)
+* [Boost](https://www.boost.org/)
 * [OpenSSL](https://www.openssl.org/)
 * [Zlib](https://www.zlib.net/)
 * [Googletest/gtest](https://github.com/google/googletest)
-* [CMake 3.1.0+](https://cmake.org/)
+* [CMake](https://cmake.org/)
 
 ## Build Options
 
@@ -53,10 +53,10 @@ In the prompt, `cd` to the Boost root directory. Run `bootstrap.bat` to generate
 Run `b2.exe` to start the build:
 
 ```
-b2 --with-system --with-filesystem variant=debug variant=release link=static threading=multi stage
+b2 --with-system --with-filesystem --with-date_time variant=debug variant=release link=static threading=multi stage
 ```
 
-Only `system` and `filesystem` are built. `Asio` is a header-only library, no need to build.
+Only `system`, `filesystem` and `date_time` are built. `Asio` is a header-only library.
 
 We don't install Boost to another place (e.g., `C:\Boost`) by specifying `stage` instead of `install` at the end of the command. In order to let CMake find Boost, please add an environment variable named `Boost_ROOT` pointing to the root directory of Boost.
 
@@ -91,7 +91,7 @@ sudo apt install zlib1g-dev libssl-dev
 
 ### Install Boost
 
-Download the .tar.bz2 from [here](https://www.boost.org/users/download/#live). The current version is 1.70.0.
+Download the .tar.bz2 or .tar.gz from [here](https://www.boost.org/users/download/#live). The current version is 1.70.0.
 
 Unpack and go into the directory:
 
@@ -108,7 +108,7 @@ Run `bootstrap.sh` to configure the build:
 
 You can change install prefix with `--prefix` option (default is `/usr/local`, need `sudo`), but I don't recommend.
 
-Only `system` and `filesystem` are built. `Asio` is a header-only library, no need to build.
+Only `system`, `filesystem` and `date_time` are built. `Asio` is a header-only library.
 
 Build:
 
