@@ -55,7 +55,7 @@ void BookDetailService::Get(const webcc::UrlMatches& url_matches,
   if (url_matches.size() != 1) {
     // Using kNotFound means the resource specified by the URL cannot be found.
     // kBadRequest could be another choice.
-    response->status = webcc::HttpStatus::kNotFound;
+    response->status = webcc::Status::kNotFound;
     return;
   }
 
@@ -66,13 +66,13 @@ void BookDetailService::Get(const webcc::UrlMatches& url_matches,
 
   if (<NotFound>) {
     // There's no such book with the given ID. 
-    response->status = webcc::HttpStatus::kNotFound;
+    response->status = webcc::Status::kNotFound;
   } else {
     // Convert the book to JSON string and set as response content.
     response->content = <JsonStringOfTheBook>;
-    response->media_type = webcc::http::media_types::kApplicationJson;
+    response->media_type = webcc::media_types::kApplicationJson;
     response->charset = "utf-8";
-    response->status = webcc::HttpStatus::kOK;
+    response->status = webcc::Status::kOK;
   }
 }
 ```
