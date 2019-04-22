@@ -1,12 +1,14 @@
 ## Dependencies
 
-* [Boost](https://www.boost.org/)
-* [OpenSSL](https://www.openssl.org/)
-* [Zlib](https://www.zlib.net/)
-* [Googletest/gtest](https://github.com/google/googletest)
+* [Boost](https://www.boost.org/) (asio, system, filesystem, date_time)
+* [OpenSSL](https://www.openssl.org/) (HTTPS)
+* [Zlib](https://www.zlib.net/) (GZIP compression)
+* [Googletest/gtest](https://github.com/google/googletest) (automation and unit tests)
 * [CMake](https://cmake.org/)
 
-**Googletest** is used for automation and unit tests. Already included in `third_party/src`.
+Googletest is included in `third_party/src`. No need to install.
+
+OpenSSL and Zlib are optional since they could be disabled. See the build options below.
 
 ## Build Options
 
@@ -21,6 +23,7 @@ set(WEBCC_ENABLE_LOG 1 CACHE STRING "Enable logging? (1:Yes, 0:No)")
 set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN, 3:ERRO or 4:FATA)")
 
 set(WEBCC_ENABLE_SSL 0 CACHE STRING "Enable SSL/HTTPS (need OpenSSL)? (1:Yes, 0:No)")
+set(WEBCC_ENABLE_GZIP 0 CACHE STRING "Enable gzip compression (need Zlib)? (1:Yes, 0:No)")
 ```
 
 ### `WEBCC_ENABLE_AUTOTEST`
@@ -35,6 +38,10 @@ See [Wiki/Logging](https://github.com/sprinfall/webcc/wiki/Logging) for more det
 ### `WEBCC_ENABLE_SSL`
 
 For HTTPS support (need OpenSSL).
+
+### `WEBCC_ENABLE_GZIP`
+
+For GZIP compression support (need Zlib).
 
 ## Build on Windows
 
@@ -156,6 +163,7 @@ cmake -G"Unix Makefiles" \
     -DWEBCC_ENABLE_LOG=1 \
     -DWEBCC_LOG_LEVEL=0 \
     -DWEBCC_ENABLE_SSL=1 \
+    -DWEBCC_ENABLE_GZIP=1 \
     -DWEBCC_ENABLE_AUTOTEST=OFF \
     -DWEBCC_ENABLE_UNITTEST=OFF \
     -DWEBCC_ENABLE_EXAMPLES=OFF \
@@ -291,7 +299,9 @@ Check `WEBCC_ENABLE_AUTOTEST` to build an automation test program which runs som
 
 Change `WEBCC_LOG_LEVEL` to `0 (VERB)` to display every kinds of logs. This is useful for debugging. But before you release your program, please remember to set `WEBCC_LOG_LEVEL` to `2 (WARN)` so that only warnings and errors could be logged.
 
-Change `WEBCC_ENABLE_SSL` to `1` to include HTTPS support. But as aforementioned, OpenSSL is mandatory for this.
+Change `WEBCC_ENABLE_SSL` to `1` to include HTTPS support. Need OpenSSL.
+
+Change `WEBCC_ENABLE_GZIP` to `1` to include GZIP compression support. Need Zlib.
 
 Click _**Configure**_ button again, a message would say that OpenSSL couldn’t be found. (Don’t try to set the `OPENSSL_ROOT_DIR` system variable, it won’t work).
 
