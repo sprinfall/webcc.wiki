@@ -281,31 +281,27 @@ Please note that it will be installed to `/usr/local/opt/openssl` instead of `/u
 
 Zlib should have already been provided by the system (`/usr/lib/libz.dylib`). If not, try to install with Homebrew.
 
-### CMake: Configure & Generate
-
-First of all, check _**Grouped**_ and _**Advanced**_ check boxes.
+### Build Webcc
 
 Open CMake, set **Where is the source code** to Webcc root directory (e.g., `/Users/adam/github/webcc`), set **Where to build the binaries** to any directory (e.g., `/Users/adam/github/webcc_build`).
 
-Click _**Configure**_ button. Then select "Unix Makefiles" (or "Xcode") as the generator.
+Check _**Grouped**_ and _**Advanced**_ two check boxes.
+
+Click _**Configure**_ button. Select "Unix Makefiles" (or "Xcode") as the generator in the popup dialog.
 
 In the center of CMake, you can see a lot of configure options which are grouped and might also be highlighted in RED.
 
 ![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/cmake_config_mac.png)
 
-Now change the options according to your need.
+Now change the options according to your need. E.g.,
 
-Check `WEBCC_ENABLE_AUTOTEST` to build an automation test program which runs some tests based on real server (e.g., `httpbin.org`).
+![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/cmake_config_mac_2.png)
 
-Change `WEBCC_LOG_LEVEL` to `0 (VERB)` to display every kinds of logs. This is useful for debugging. But before you release your program, please remember to set `WEBCC_LOG_LEVEL` to `2 (WARN)` so that only warnings and errors could be logged.
-
-Change `WEBCC_ENABLE_SSL` to `1` to include HTTPS support. Need OpenSSL.
-
-Change `WEBCC_ENABLE_GZIP` to `1` to include GZIP compression support. Need Zlib.
-
-Click _**Configure**_ button again, a message would say that OpenSSL couldn’t be found. (Don’t try to set the `OPENSSL_ROOT_DIR` system variable, it won’t work).
+Click _**Configure**_ button again, a message would say that OpenSSL couldn’t be found.
 
 > Could NOT find OpenSSL, try to set the path to OpenSSL root folder in the system variable OPENSSL_ROOT_DIR (missing: OPENSSL_CRYPTO_LIBRARY OPENSSL_INCLUDE_DIR) 
+
+Don’t try to set the `OPENSSL_ROOT_DIR` system variable, it won’t work.
 
 As aforementioned, the OpenSSL was installed by Homebrew, and it’s located in `/usr/local/opt/openssl`. Let’s tell CMake where it is.
 
