@@ -1,4 +1,4 @@
-## Integrate By CMake
+## Integrate with CMake
 
 If your project also uses CMake as the build tool, it's highly recommended to integrate *Webcc* with source code. Just copy the `webcc` sub-folder to the side of your project, add the configure options to your top `CMakeLists.txt`, then include it by the following statement:
 
@@ -6,19 +6,18 @@ If your project also uses CMake as the build tool, it's highly recommended to in
 add_subdirectory(webcc)
 ```
 
-One of the difficulties is the dependency of third-party libraries, like `zlib` and `openssl`. It's nothing for Linux since they can be installed easily using the system package manager (e.g., `apt-get` for Ubuntu). But it's really a big deal for Windows.
+One of the difficulties is the dependency of third-party libraries, like `zlib` and `openssl`. It's not a big deal for Linux since they can be installed easily using the system package manager (`apt-get` for Ubuntu).
 
-For Windows, you should copy `third_pary\src\zlib`, which is the source code of zlib with the official CMakeLists.txt, to your project. Download OpenSSL and install it.
+For Windows, you should copy `third_pary\src\zlib`, which is the source code of zlib with the official `CMakeLists.txt`, to some place of your project. Download OpenSSL and install it. See [Build Instructions](https://github.com/sprinfall/webcc/wiki/Build-Instructions) for more details.
 
-## Integrate By Visual Studio
+## Integrate with Visual Studio
 
 If you don't want to use CMake, you can copy the `webcc` sub-folder directly into your project to integrate.
 But the following changes will be necessary:
-- Create a file `config.h` by copying `config.h.example`, change the macros about logging accordingly.
-- If you don't need SOAP, delete all the files with names starting with "soap". (e.g., `soap_message.h`).
-- Now create a static library project named _webcc_ in _Visual Studio_ with the remaining files.
+- Create a file `config.h` by copying `config.h.example`, change the macros.
+- Now create a static library project named _webcc_ in _Visual Studio_ with all the C++ files.
 - Add the include path of _Boost_ in _Visual Studio_ for this project.
-- Add webcc project's parent directory to the _Additional Including Directories_ of your solution. This is for including webcc headers with a prefix, e.g., `#include "webcc/rest_client.h"`.
+- Add webcc project's parent directory to the _Additional Including Directories_ of your solution. This is for including webcc headers with a prefix, e.g., `#include "webcc/http_client_session.h"`.
 - Add the following definitions to the project properties page: **C/C++ -> Preprocessor -> Preprocessor Definitions**.
 
 ```
