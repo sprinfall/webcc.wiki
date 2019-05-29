@@ -2,7 +2,7 @@
 
 Webcc's logging module was designed for "best performance".
 
-By defining macro `WEBCC_ENABLE_LOG` as `1` or `0`, you can enable or disable the logging globally at compile-time. And by setting `WEBCC_LOG_LEVEL` to `0` to `4`, you can control above which level the logs will be logged.
+By defining macro `WEBCC_ENABLE_LOG` as `1` or `0`, you can enable or disable the logging globally at compile-time. And by setting `WEBCC_LOG_LEVEL` to `0` to `3`, you can control above which level the logs will be logged.
 
 There are five log levels defined in webcc:
 
@@ -12,7 +12,6 @@ There are five log levels defined in webcc:
 #define WEBCC_INFO 1
 #define WEBCC_WARN 2
 #define WEBCC_ERRO 3
-#define WEBCC_FATA 4
 ```
 
 One important difference from other logging libraries is that the level control is at compile-time. For example, when you define `WEBCC_LOG_LEVEL` to `2` (`WARN`), the logs of `VERB` and `INFO` levels will be totally eliminated during preprocessing of the compiler.
@@ -23,7 +22,7 @@ If you are using _CMake_, you can define the macros in your _CMakeLists.txt_. Ta
 
 ```cmake
 set(WEBCC_ENABLE_LOG 1 CACHE STRING "Enable logging? (0:OFF, 1:ON)")
-set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN, 3:ERRO or 4:FATA)")
+set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN or 3:ERRO)")
 ```
 
 These two CMake variables determine the related macros defined in `config.h`. The file `config.h` will be generated automatically during CMake configure step from `webcc/config.in`.
