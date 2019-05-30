@@ -8,7 +8,7 @@
 
 Googletest is included in `third_party/src`. No need to install.
 
-OpenSSL and Zlib are optional since they could be disabled. See the build options below.
+OpenSSL and Zlib are **optional** since they could be disabled. See the build options below.
 
 ## Build Options
 
@@ -20,7 +20,7 @@ option(WEBCC_ENABLE_UNITTEST "Build unit test?" OFF)
 option(WEBCC_ENABLE_EXAMPLES "Build examples?" OFF)
 
 set(WEBCC_ENABLE_LOG 1 CACHE STRING "Enable logging? (1:Yes, 0:No)")
-set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN, 3:ERRO or 4:FATA)")
+set(WEBCC_LOG_LEVEL 2 CACHE STRING "Log level (0:VERB, 1:INFO, 2:WARN or 3:ERRO)")
 
 set(WEBCC_ENABLE_SSL 0 CACHE STRING "Enable SSL/HTTPS (need OpenSSL)? (1:Yes, 0:No)")
 set(WEBCC_ENABLE_GZIP 0 CACHE STRING "Enable gzip compression (need Zlib)? (1:Yes, 0:No)")
@@ -45,15 +45,15 @@ For GZIP compression support (need Zlib).
 
 ## Build on Windows
 
-VS2013 and above is required for building `webcc` on Windows.
+VS 2013 and above is required for building `webcc` on Windows.
 
 ### Install Boost
 
 Download the .7z or .zip from [here](https://www.boost.org/users/download/#live). Unpack it.
 
-Open `VS Native Tools Command Prompt` from Windows start menu (the screenshot is from Windows 7, Windows 10 should be quite different):
+Open `VS Native Tools Command Prompt` from Windows start menu.
 
-![VS Cmd Prompts](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/vs_cmd_prompts.png)
+![VS Cmd Prompts Win7](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/vs_cmd_prompts_win7.png)
 
 E.g., I choose `VS2015 x64 Native Tools Command Prompt` to build a 64-bit Boost.
 
@@ -78,13 +78,41 @@ The following installers are recommended for development:
 - Win64 OpenSSL v1.1.0j
 - Win32 OpenSSL v1.1.0j
 
-Install 64 or 32 bit according to your need.
+During the installation, you will be asked to copy OpenSSL DLLs (`libcrypto-1_1-x64.dll` and `libssl-1_1-x64.dll`) to "The Windows system directory" or "The OpenSSL libraries (/bin) directory". If you choose the later, remember to add the path (e.g., `C:\OpenSSL-Win64\bin`) to the `PATH` environment variable.
+
+![OpenSSL Installation](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/win_openssl_install.png)
+
+OpenSSL can also be statically linked (see `C:\OpenSSL-Win64\lib\VC\static`), but it's not recommended. Because the static libraries might not match the version of your VS.
+
+The only drawback of dynamic link is that you must distribute the OpenSSL DLLs together with your program.
 
 ### Install Zlib
 
 Zlib has been included in `third_party\src`. Maybe it's not a good idea.
 
 In order to integrate `webcc` into your project, you have to integrate this zlib, too. This makes it complicated. I will come back to this later.
+
+### Build Webcc
+
+Open CMake, set **Where is the source code** to Webcc root directory (e.g., `D:/github/webcc`), set **Where to build the binaries** to any directory (e.g., `D:/github/webcc/build_vs2015_64`).
+
+Check _**Grouped**_ and _**Advanced**_ two check boxes.
+
+Click _**Configure**_ button, select the generator and platform (win32 or x64) from the popup dialog.
+
+![CMake generator](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/win_cmake_generator.png)
+
+In the center of CMake, you can see a lot of configure options which are grouped. Change them according to your need. E.g., set `WEBCC_ENABLE_SSL` to `1` to enable OpenSSL.
+
+![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/win_cmake_config.png)
+
+Click _**Configure**_ button again. OpenSSL should be found.
+
+![CMake config OpenSSL](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/win_cmake_config_openssl.png)
+
+Click _**Configure**_ button again. If everything is OK, click _**Generate**_ button to generate the VS solution.
+
+Click _**Open Project**_ button to open VS.
 
 ## Build on Linux
 
@@ -291,11 +319,11 @@ Click _**Configure**_ button. Select "Unix Makefiles" (or "Xcode") as the genera
 
 In the center of CMake, you can see a lot of configure options which are grouped and might also be highlighted in RED.
 
-![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/cmake_config_mac.png)
+![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/mac_cmake_config.png)
 
 Now change the options according to your need. E.g.,
 
-![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/cmake_config_mac_2.png)
+![CMake config](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/mac_cmake_config_2.png)
 
 Click _**Configure**_ button again, a message would say that OpenSSL couldn’t be found.
 
@@ -305,9 +333,9 @@ Don’t try to set the `OPENSSL_ROOT_DIR` system variable, it won’t work.
 
 As aforementioned, the OpenSSL was installed by Homebrew, and it’s located in `/usr/local/opt/openssl`. Let’s tell CMake where it is.
 
-![CMake config OpenSSL](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/cmake_config_mac_openssl.png)
+![CMake config OpenSSL](https://github.com/sprinfall/webcc/blob/master/doc/screenshots/mac_cmake_config_openssl.png)
 
-Click _**Configure**_ button again. Everything should be all right.
+Click _**Configure**_ button again. If everything is OK, click _**Generate**_ button.
 
 Open Terminal, go to the build directory, run `make`. E.g.,
 
