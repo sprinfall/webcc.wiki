@@ -1,4 +1,4 @@
-Suppose you want to create a book server, and provide the following operations with RESTful API:
+Suppose you want to create a book server and provide the following operations with RESTful API:
 
 - Query books based on some criterias.
 - Add a new book.
@@ -6,41 +6,37 @@ Suppose you want to create a book server, and provide the following operations w
 - Update the information of a book.
 - Delete a book.
 
-The first two operations can be implemented by deriving from `webcc::RestListService`:
+The first two operations can be implemented by deriving from `webcc::ListService`:
 
 ```cpp
 class BookListService : public webcc::RestListService {
 protected:
   // Get a list of books based on query parameters.
-  void Get(const webcc::UrlQuery& query, webcc::RestResponse* response) final;
+  webcc::ResponsePtr Get(const webcc::UrlQuery& query) override;
 
   // Create a new book.
   // The new book's data is attached as request content in JSON format.
-  void Post(const std::string& request_content,
-            webcc::RestResponse* response) final;
+  webcc::ResponsePtr Post(webcc::RequestPtr request) override;
 };
 ```
 
-The others, derive from `webcc::RestDetailService`:
+The others, derive from `webcc::DetailService`:
 
 ```cpp
 // The URL is like '/books/{BookID}', and the 'url_matches' parameter
 // contains the matched book ID.
-class BookDetailService : public webcc::RestDetailService {
+class BookDetailService : public webcc::DetailService {
 protected:
   // Get the detailed information of a book.
-  void Get(const webcc::UrlMatches& url_matches,
-           const webcc::UrlQuery& query,
-           webcc::RestResponse* response) final;
+  webcc::ResponsePtr Get(const webcc::UrlArgs& args,
+                         const webcc::UrlQuery& query) override;
 
   // Update a book.
-  void Put(const webcc::UrlMatches& url_matches,
-           const std::string& request_content,
-           webcc::RestResponse* response) final;
+  webcc::ResponsePtr Put(webcc::RequestPtr request,
+                         const webcc::UrlArgs& args) override;
 
   // Delete a book.
-  void Delete(const webcc::UrlMatches& url_matches,
-              webcc::RestResponse* response) final;
+  webcc::ResponsePtr Delete(const webcc::UrlArgs& args) override;
 };
 ```
 
@@ -49,30 +45,25 @@ As you can see, all you have to do is to override the proper virtual functions w
 The detailed implementation is out of the scope of this document, but here is an example:
 
 ```cpp
-void BookDetailService::Get(const webcc::UrlMatches& url_matches,
-                            const webcc::UrlQuery& query,
-                            webcc::RestResponse* response) {
-  if (url_matches.size() != 1) {
+webcc::ResponsePtr BookDetailService::Get(const webcc::UrlArgs& args,
+                                          const webcc::UrlQuery& query) {
+  if (args.size() != 1) {
     // Using kNotFound means the resource specified by the URL cannot be found.
     // kBadRequest could be another choice.
-    response->status = webcc::Status::kNotFound;
-    return;
+    return webcc::ResponseBuilder{}.NotFound()();
   }
 
-  const std::string& book_id = url_matches[0];
+  const std::string& book_id = args[0];
 
   // Get the book by ID from, e.g., the database.
   // ...
 
   if (<NotFound>) {
     // There's no such book with the given ID. 
-    response->status = webcc::Status::kNotFound;
+    return webcc::ResponseBuilder{}.NotFound()();
   } else {
     // Convert the book to JSON string and set as response content.
-    response->content = <JsonStringOfTheBook>;
-    response->media_type = webcc::media_types::kApplicationJson;
-    response->charset = "utf-8";
-    response->status = webcc::Status::kOK;
+    return webcc::ResponseBuilder{}.OK().Data(<JsonStringOfTheBook>).Json()();
   }
 }
 ```
