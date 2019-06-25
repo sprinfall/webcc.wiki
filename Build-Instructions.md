@@ -75,8 +75,8 @@ Download from [here](http://slproweb.com/products/Win32OpenSSL.html).
 
 The following installers are recommended for development:
 
-- Win64 OpenSSL v1.1.0j
-- Win32 OpenSSL v1.1.0j
+- Win64 OpenSSL v1.1.0k
+- Win32 OpenSSL v1.1.0k
 
 During the installation, you will be asked to copy OpenSSL DLLs (`libcrypto-1_1-x64.dll` and `libssl-1_1-x64.dll`) to "The Windows system directory" or "The OpenSSL libraries (/bin) directory". If you choose the later, remember to add the path (e.g., `C:\OpenSSL-Win64\bin`) to the `PATH` environment variable.
 
