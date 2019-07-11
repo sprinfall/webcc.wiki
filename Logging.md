@@ -57,7 +57,7 @@ Each field is well aligned and formatted to achieve a beautiful display. See the
 
 ### Example: Server Side
 
-The following logs are from [rest_book_server](https://github.com/sprinfall/webcc/tree/master/examples/rest_book_server) example.
+The following logs are from [rest_book_server](https://github.com/sprinfall/webcc/tree/master/examples/rest_book_server.cc) example.
 
 ```csv
 2019-07-11 15:25:35.620, INFO,    main,            server.cc,   60, Server is going to run...
@@ -159,7 +159,7 @@ As you can see, the HTTP requests and responses are logged at level `VERB`, and 
 
 ### Example: Client Side
 
-The following logs are from [rest_book_client](https://github.com/sprinfall/webcc/tree/master/examples/rest_book_client) example.
+The following logs are from [rest_book_client](https://github.com/sprinfall/webcc/tree/master/examples/rest_book_client.cc) example.
 
 ```csv
 2019-07-11 15:25:53.052, VERB,    main,            client.cc,   80, Resize buffer: 0 -> 1024.
