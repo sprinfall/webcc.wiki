@@ -1,12 +1,12 @@
 _For any Ubuntu based Linux distributions._
 
-# Install Zlib & OpenSSL
+## Install Zlib & OpenSSL
 
 ```
 sudo apt install zlib1g-dev libssl-dev
 ```
 
-# Install Boost
+## Install Boost
 
 Download the .tar.bz2 or .tar.gz from [here](https://www.boost.org/users/download/#live). The current version is 1.70.0.
 
@@ -56,7 +56,7 @@ $ ls -l /usr/local/lib/libboost*
 
 The headers are installed to `/usr/local/include/boost`.
 
-# Build Webcc
+## Build Webcc
 
 Create a build folder under the root (or any other) directory, and `cd` to it:
 
