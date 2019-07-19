@@ -1,6 +1,6 @@
 VS 2013 and above is required for building `Webcc` on Windows.
 
-# Install Boost
+## Install Boost
 
 Download the .7z or .zip from [here](https://www.boost.org/users/download/#live). Unpack it.
 
@@ -22,7 +22,7 @@ Only `system`, `filesystem` and `date_time` are built. `Asio` is a header-only l
 
 We don't install Boost to another place (e.g., `C:\Boost`) by specifying `stage` instead of `install` at the end of the command. In order to let CMake find Boost, please add an environment variable named `Boost_ROOT` pointing to the root directory of Boost.
 
-# Install OpenSSL
+## Install OpenSSL
 
 Download from [here](http://slproweb.com/products/Win32OpenSSL.html).
 
@@ -39,13 +39,13 @@ OpenSSL can also be statically linked (see `C:\OpenSSL-Win64\lib\VC\static`), bu
 
 The only drawback of dynamic link is that you must distribute the OpenSSL DLLs together with your program.
 
-# Install Zlib
+## Install Zlib
 
 Zlib has been included in `third_party\src`. Maybe it's not a good idea.
 
 In order to integrate `webcc` into your project, you have to integrate this zlib, too. This makes it complicated. I will come back to this later.
 
-# Generate VS Solution
+## Generate VS Solution
 
 Open CMake, set **Where is the source code** to Webcc root directory (e.g., `D:/github/webcc`), set **Where to build the binaries** to any directory (e.g., `D:/github/webcc/build_vs2015_64`).
 
