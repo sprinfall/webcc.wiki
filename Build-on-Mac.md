@@ -1,12 +1,12 @@
-# Install Xcode
+## Install Xcode
 
 You should install Xcode as the step 0.
 
-# Install CMake
+## Install CMake
 
 Download the .dmg from [here](https://cmake.org/download/). Just double click and follow the instructions.
 
-# Install Boost
+## Install Boost
 
 Download the .tar.bz2 or .tar.gz from [here](https://www.boost.org/users/download/#live). The current version is 1.70.0.
 
@@ -66,7 +66,7 @@ sudo rm -r /usr/local/lib/cmake
 
 This directory was installed by `b2`. I can’t see why it’s necessary.
 
-# Install OpenSSL
+## Install OpenSSL
 
 Install with [Homebrew](https://brew.sh/) (the usage of Homebrew itself is out of the scope, please Google and learn it by yourself):
 
@@ -76,11 +76,11 @@ brew install openssl
 
 Please note that it will be installed to `/usr/local/opt/openssl` instead of `/usr/local`.
 
-# Install Zlib
+## Install Zlib
 
 Zlib should have already been provided by the system (`/usr/lib/libz.dylib`). If not, try to install with Homebrew.
 
-# Build Webcc
+## Build Webcc
 
 Open CMake, set **Where is the source code** to Webcc root directory (e.g., `/Users/adam/github/webcc`), set **Where to build the binaries** to any directory (e.g., `/Users/adam/github/webcc_build`).
 
