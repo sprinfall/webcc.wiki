@@ -1,3 +1,1 @@
-Welcome to the **webcc** wiki!
-
-Please follow the TOC on the right side  **`=>`**
+Please goto [doc](https://github.com/sprinfall/webcc/tree/master/doc).
